@@ -1,0 +1,51 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}{{ project.title }} | Eric Smith{% endblock %}
+{% block meta_description %}{{ project.short_description }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <a href="{% url 'projects' %}" class="back-link"><i class="fas fa-arrow-left"></i> All Projects</a>
+    <h1 class="page-title">{{ project.title }}</h1>
+    <div class="project-tech project-tech-hero">
+      {% for tech in project.get_tech_list %}
+      <span class="tech-badge">{{ tech }}</span>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container container-narrow">
+
+    {% if project.image %}
+    <div class="detail-image">
+      <img src="{{ project.image.url }}" alt="{{ project.title }}" />
+    </div>
+    {% endif %}
+
+    <div class="detail-actions">
+      {% if project.github_url %}
+      <a href="{{ project.github_url }}" target="_blank" rel="noopener" class="btn btn-primary"><i class="fab fa-github"></i> View Code</a>
+      {% endif %}
+      {% if project.live_url %}
+      <a href="{{ project.live_url }}" target="_blank" rel="noopener" class="btn btn-outline"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+      {% endif %}
+    </div>
+
+    <div class="detail-body">
+      {{ project.description|linebreaks }}
+    </div>
+
+    <div class="detail-footer">
+      <a href="{% url 'projects' %}" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to Projects</a>
+      <a href="{% url 'contact' %}" class="btn btn-primary">Discuss This Project</a>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}

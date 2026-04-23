@@ -1,0 +1,181 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}About | Eric Smith{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <h1 class="page-title">About Me</h1>
+    <p class="page-subtitle">Background, experience, and what drives me</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-portrait">
+        <div class="portrait-placeholder">
+          <i class="fas fa-user"></i>
+        </div>
+        <div class="about-contact-quick">
+          <a href="mailto:ericdsmith44@icloud.com" class="quick-link"><i class="fas fa-envelope"></i> ericdsmith44@icloud.com</a>
+          <a href="https://www.linkedin.com/in/eric-smith-3203a010a" target="_blank" rel="noopener" class="quick-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        </div>
+      </div>
+      <div class="about-bio">
+        <h2>Hi, I'm Eric</h2>
+        <p>
+          I'm a Senior Network Administrator at Baylor University with over 15 years of experience designing and operating enterprise-scale campus and venue networks. My work spans high-availability routing and switching, wireless engineering, 802.1X/NAC security, and mission-critical infrastructure for stadiums, academic buildings, and residential environments.
+        </p>
+        <p>
+          I'm currently completing a Master of Science in Information Systems (Data Analytics concentration) at Baylor, where I'm applying what I've spent years doing in the field — building systems, automating tasks, and solving hard infrastructure problems — to the world of data and AI. I use Python primarily for scripting and network automation, and I've begun exploring frameworks like Django and LangChain through coursework and personal projects.
+        </p>
+        <p>
+          I'm a veteran of the United States Air Force and hold certifications in Extreme Networks Fabric and fiber optics. I enjoy mentoring junior staff, coordinating complex projects, and finding practical ways to apply new technology to real operational challenges.
+        </p>
+        <a href="{% url 'contact' %}" class="btn btn-primary">Let's Connect</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills by Category -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Skills</h2>
+      <p class="section-subtitle">Technologies and tools I work with</p>
+    </div>
+    {% if skills_by_category %}
+    <div class="skills-categories">
+      {% for category, skill_list in skills_by_category.items %}
+      <div class="skill-category-block">
+        <h3 class="skill-category-title">{{ category }}</h3>
+        <div class="skill-bars">
+          {% for skill in skill_list %}
+          <div class="skill-bar-item">
+            <div class="skill-bar-header">
+              <span class="skill-name">{{ skill.name }}</span>
+              <span class="skill-pct">{{ skill.proficiency }}%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="{{ skill.proficiency }}"></div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="skills-categories">
+      <div class="skill-category-block">
+        <h3 class="skill-category-title">Programming Languages</h3>
+        <div class="skills-cloud">
+          <div class="skill-chip">Python</div>
+          <div class="skill-chip">JavaScript</div>
+          <div class="skill-chip">SQL</div>
+        </div>
+      </div>
+      <div class="skill-category-block">
+        <h3 class="skill-category-title">AI / ML</h3>
+        <div class="skills-cloud">
+          <div class="skill-chip">Machine Learning</div>
+          <div class="skill-chip">LangChain</div>
+          <div class="skill-chip">Scikit-learn</div>
+          <div class="skill-chip">NLP</div>
+        </div>
+      </div>
+      <div class="skill-category-block">
+        <h3 class="skill-category-title">Frameworks & Tools</h3>
+        <div class="skills-cloud">
+          <div class="skill-chip">Django</div>
+          <div class="skill-chip">Git</div>
+          <div class="skill-chip">Docker</div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Experience -->
+{% if experiences %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Experience</h2>
+    </div>
+    <div class="timeline">
+      {% for exp in experiences %}
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-header">
+            <h3>{{ exp.title }}</h3>
+            <span class="timeline-company">{{ exp.company }}{% if exp.location %} &middot; {{ exp.location }}{% endif %}</span>
+          </div>
+          <div class="timeline-date">
+            {{ exp.start_date|date:"M Y" }} &ndash; {% if exp.is_current %}Present{% else %}{{ exp.end_date|date:"M Y" }}{% endif %}
+          </div>
+          <p>{{ exp.description }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Education -->
+{% if education %}
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Education</h2>
+    </div>
+    <div class="timeline">
+      {% for edu in education %}
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-header">
+            <h3>{{ edu.degree }}{% if edu.field %} – {{ edu.field }}{% endif %}</h3>
+            <span class="timeline-company">{{ edu.institution }}</span>
+          </div>
+          <div class="timeline-date">
+            {{ edu.start_year }} &ndash; {% if edu.is_current %}Present{% else %}{{ edu.end_year }}{% endif %}
+          </div>
+          {% if edu.description %}<p>{{ edu.description }}</p>{% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% else %}
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Education</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-header">
+            <h3>Master of Science in Information Systems</h3>
+            <span class="timeline-company">Baylor University</span>
+          </div>
+          <div class="timeline-date">2024 &ndash; Present</div>
+          <p>Concentration in Artificial Intelligence. Coursework includes AI Principles, Machine Learning, Data Analytics, and Enterprise Systems.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% endblock %}

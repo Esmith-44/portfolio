@@ -1,0 +1,161 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+
+{% block title %}Eric Smith | Network Engineer & MSIS Student{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+  </div>
+  <div class="hero-container">
+    <div class="hero-text">
+      <p class="hero-greeting">Hello, I'm</p>
+      <h1 class="hero-name">Eric Smith</h1>
+      <div class="hero-typewriter">
+        <span class="typewriter-text" id="typewriter"></span><span class="cursor">|</span>
+      </div>
+      <p class="hero-bio">
+        Senior Network Engineer at Baylor University with 15+ years of enterprise infrastructure experience. Currently completing an MSIS with a Data Analytics concentration — applying automation and AI to the networking domain.
+      </p>
+      <div class="hero-actions">
+        <a href="{% url 'projects' %}" class="btn btn-primary">View My Work</a>
+        <a href="{% url 'contact' %}" class="btn btn-outline">Get In Touch</a>
+      </div>
+      <div class="hero-socials">
+        <a href="https://www.linkedin.com/in/eric-smith-3203a010a" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i></a>
+        <a href="mailto:ericdsmith44@icloud.com"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="card-header">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="card-filename">portfolio.py</span>
+        </div>
+        <pre class="card-code"><code>profile = {
+    <span class="str">"name"</span>: <span class="str">"Eric Smith"</span>,
+    <span class="str">"role"</span>: <span class="str">"Senior Network Engineer"</span>,
+    <span class="str">"employer"</span>: <span class="str">"Baylor University"</span>,
+    <span class="str">"experience"</span>: <span class="str">"15+ years"</span>,
+    <span class="str">"core_skills"</span>: [
+        <span class="str">"OSPF / IS-IS / SPBM"</span>,
+        <span class="str">"802.1X / NAC"</span>,
+        <span class="str">"Wireless Engineering"</span>,
+        <span class="str">"Python automation"</span>,
+    ],
+    <span class="str">"currently_learning"</span>: [
+        <span class="str">"MSIS @ Baylor"</span>,
+        <span class="str">"Data Analytics"</span>,
+        <span class="str">"AI / LangChain"</span>,
+    ],
+}</code></pre>
+      </div>
+    </div>
+  </div>
+  <a href="#featured" class="scroll-indicator" aria-label="Scroll down">
+    <i class="fas fa-chevron-down"></i>
+  </a>
+</section>
+
+<!-- Featured Projects -->
+<section class="section" id="featured">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-subtitle">A selection of recent work</p>
+    </div>
+    {% if featured_projects %}
+    <div class="projects-grid">
+      {% for project in featured_projects %}
+      <article class="project-card">
+        {% if project.image %}
+        <div class="project-img">
+          <img src="{{ project.image.url }}" alt="{{ project.title }}" loading="lazy" />
+        </div>
+        {% else %}
+        <div class="project-img project-img-placeholder">
+          <i class="fas fa-code"></i>
+        </div>
+        {% endif %}
+        <div class="project-body">
+          <div class="project-tech">
+            {% for tech in project.get_tech_list %}
+            <span class="tech-badge">{{ tech }}</span>
+            {% endfor %}
+          </div>
+          <h3 class="project-title">{{ project.title }}</h3>
+          <p class="project-desc">{{ project.short_description }}</p>
+          <div class="project-links">
+            <a href="{% url 'project_detail' project.slug %}" class="btn btn-sm btn-primary">Learn More</a>
+            {% if project.github_url %}
+            <a href="{{ project.github_url }}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost"><i class="fab fa-github"></i> Code</a>
+            {% endif %}
+            {% if project.live_url %}
+            <a href="{{ project.live_url }}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost"><i class="fas fa-external-link-alt"></i> Live</a>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <i class="fas fa-folder-open"></i>
+      <p>Projects coming soon — check back shortly!</p>
+    </div>
+    {% endif %}
+    <div class="section-action">
+      <a href="{% url 'projects' %}" class="btn btn-outline">View All Projects <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- Skills Snapshot -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Skills & Technologies</h2>
+      <p class="section-subtitle">Tools I work with</p>
+    </div>
+    {% if skills %}
+    <div class="skills-cloud">
+      {% for skill in skills %}
+      <div class="skill-chip" style="--level: {{ skill.proficiency }}%">
+        {% if skill.icon_class %}<i class="fab {{ skill.icon_class }}"></i>{% endif %}
+        {{ skill.name }}
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="skills-cloud">
+      <div class="skill-chip"><i class="fab fa-python"></i> Python</div>
+      <div class="skill-chip"><i class="fas fa-brain"></i> Machine Learning</div>
+      <div class="skill-chip">Django</div>
+      <div class="skill-chip">LangChain</div>
+      <div class="skill-chip">SQL</div>
+      <div class="skill-chip">Data Analysis</div>
+      <div class="skill-chip">AI / LLMs</div>
+      <div class="skill-chip">JavaScript</div>
+    </div>
+    {% endif %}
+    <div class="section-action">
+      <a href="{% url 'about' %}" class="btn btn-outline">Full Skill Set <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta-section">
+  <div class="container">
+    <div class="cta-box">
+      <h2>Let's Work Together</h2>
+      <p>Interested in collaborating or have a project in mind? I'd love to hear from you.</p>
+      <a href="{% url 'contact' %}" class="btn btn-primary btn-lg">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
